@@ -13,11 +13,13 @@ notebooks/
   01_RT-IoT2022.ipynb            Phase 1: RT-IoT2022
   02_Edge-IIoTset_FedAvg.ipynb   Phase 2: Edge-IIoTset, including FedAvg (IID and non-IID)
   03_CIC-IDS2017.ipynb           Phase 3: CIC-IDS2017
+  04_paper_figures.ipynb         Draws Figures 2 to 15 of the paper from the saved results
 results/
   rt-iot2022/      main results (JSON, CSV, figures)
   edge-iiotset/
   cic-ids2017/
   */controlled_experiments/   shortcut ablations, non-IID FedAvg, fusion-weight sensitivity
+figures/           the paper's data figures as vector PDFs (made by notebook 04)
 requirements.txt   library versions used for the published numbers
 ```
 
@@ -41,6 +43,10 @@ The notebooks were written for Google Colab and also run locally with Jupyter.
 4. Check the **Reproducibility check** in the last section (Controlled experiments). It compares your run with the published numbers and should print `OK` on every line.
 
 Each notebook runs the full pipeline for one dataset: leakage audit, split, feature selection, the four ZTA modules and trust-score fusion (plus FedAvg for Edge-IIoTset). Its last section, **Controlled experiments**, adds the robustness results reported in the paper and writes them to `controlled_experiments/`.
+
+### Paper figures
+
+`04_paper_figures.ipynb` draws every data figure in the paper as a PDF in `figures/`. Figures 3, 8, 10, 12 and 13 need only the files in `results/`. For the others it rebuilds each test set with the dataset notebook's own preparation cells and checks that the model reproduces the paper's test macro-F1 before drawing. Set the dataset paths in its first cell, and optionally the paths of the models saved by notebooks 01 to 03 (`phaseN_best_risk_model.pkl`); without them the best model is retrained with the same settings and seed.
 
 ### Reproducibility notes
 
