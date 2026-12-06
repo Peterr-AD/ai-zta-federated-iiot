@@ -1,0 +1,10 @@
+study,model,acc,f1,auc,ref
+"Abdelaziz et al., 2024",RF + Permutation FI,—,0.998,—,"[Abdelaziz et al., 2024]"
+"Alyas et al., 2025",SVM (multi-class),0.9824,0.9827,0.9827,"[Alyas et al., 2025]"
+"Alyas et al., 2025",CNN-BiLSTM,0.9988,0.9989,0.9989,"[Alyas et al., 2025]"
+"Alyas et al., 2025",Random Forest,0.9467,0.9481,0.9481,"[Alyas et al., 2025]"
+"Alabdullah et al., 2025",Optimized Stack (XGB+),1.0000,—,—,"[Alabdullah et al., 2025]"
+This Work,"Risk Scoring (multi-class, weighted-F1)",0.9986,0.9986,0.9999,—
+This Work,"Risk Scoring (multi-class, MACRO-F1)",0.9986,0.8906,0.9999,—
+This Work,Risk Scoring (binary view),0.9989,0.9971,0.9999,—
+This Work,"Trust-Score Fusion (binary, constrained)",0.9969,0.9923,0.9999,—

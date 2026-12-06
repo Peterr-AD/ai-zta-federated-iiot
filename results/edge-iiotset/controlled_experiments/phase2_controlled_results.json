@@ -1,0 +1,315 @@
+{
+  "reproducibility_check": {
+    "paper": {
+      "best_model": "xgboost",
+      "test_macro_f1": 0.8238,
+      "cv_macro_f1": 0.8249
+    },
+    "this_run": {
+      "best_model": "xgboost",
+      "test_macro_f1": 0.8237889306597473,
+      "cv_macro_f1": 0.8248439373315979
+    }
+  },
+  "tcp_dstport_ablation": {
+    "model": "xgboost",
+    "test_macro_f1_without": 0.8237889306597473,
+    "test_macro_f1_with": 0.8742774229106703,
+    "test_binary_auc_without": 0.9919379239599335,
+    "test_binary_auc_with": 0.9996612327868627,
+    "port_importance_rank": 9,
+    "port_importance": 0.030366836115717888,
+    "cv_macro_f1_without": [
+      0.8248439373315979,
+      0.0041797514653040555
+    ],
+    "cv_macro_f1_with": [
+      0.8783544525466777,
+      0.0033757454886464535
+    ]
+  },
+  "fedavg_noniid": {
+    "results": [
+      {
+        "setting": "tier_per_client",
+        "clients": 3,
+        "rounds": 12,
+        "comm_MiB": 3.586,
+        "accuracy": 0.9086185044359949,
+        "precision": 0.9087040087863811,
+        "recall": 0.9916104868913858,
+        "f1": 0.9483487355827781,
+        "roc_auc": 0.922195218939289,
+        "f1_gap_vs_central": 0.0016106003977032213
+      },
+      {
+        "setting": "dirichlet_a0.1_K3",
+        "clients": 3,
+        "rounds": 12,
+        "comm_MiB": 3.586,
+        "accuracy": 0.8984790874524715,
+        "precision": 0.8928571428571429,
+        "recall": 1.0,
+        "f1": 0.9433962264150944,
+        "roc_auc": 0.9019207814648698,
+        "f1_gap_vs_central": 0.006563109565386971
+      },
+      {
+        "setting": "dirichlet_a0.1_K5",
+        "clients": 5,
+        "rounds": 12,
+        "comm_MiB": 5.977,
+        "accuracy": 0.8969159273341782,
+        "precision": 0.8916306623312993,
+        "recall": 0.9996504369538077,
+        "f1": 0.9425557962143328,
+        "roc_auc": 0.9084914570093282,
+        "f1_gap_vs_central": 0.0074035397661484925
+      },
+      {
+        "setting": "dirichlet_a0.1_K10",
+        "clients": 10,
+        "rounds": 12,
+        "comm_MiB": 11.954,
+        "accuracy": 0.9085340092944656,
+        "precision": 0.9088453438329823,
+        "recall": 0.991310861423221,
+        "f1": 0.9482886282752526,
+        "roc_auc": 0.9100484339705682,
+        "f1_gap_vs_central": 0.0016707077052287023
+      },
+      {
+        "setting": "dirichlet_a0.5_K3",
+        "clients": 3,
+        "rounds": 12,
+        "comm_MiB": 3.586,
+        "accuracy": 0.9099704267004647,
+        "precision": 0.9100366636113657,
+        "recall": 0.9916104868913858,
+        "f1": 0.9490739634364919,
+        "roc_auc": 0.9175651012366229,
+        "f1_gap_vs_central": 0.00088537254398946
+      },
+      {
+        "setting": "dirichlet_a0.5_K5",
+        "clients": 5,
+        "rounds": 12,
+        "comm_MiB": 5.977,
+        "accuracy": 0.9106463878326996,
+        "precision": 0.9107044578976334,
+        "recall": 0.9916104868913858,
+        "f1": 0.9494369934734276,
+        "roc_auc": 0.9212425072226247,
+        "f1_gap_vs_central": 0.0005223425070537413
+      },
+      {
+        "setting": "dirichlet_a0.5_K10",
+        "clients": 10,
+        "rounds": 12,
+        "comm_MiB": 11.954,
+        "accuracy": 0.9085340092944656,
+        "precision": 0.9086208474421159,
+        "recall": 0.9916104868913858,
+        "f1": 0.9483034456410134,
+        "roc_auc": 0.9176109903772548,
+        "f1_gap_vs_central": 0.0016558903394678914
+      }
+    ],
+    "client_stats": {
+      "tier_per_client": [
+        {
+          "n": 15871,
+          "attack_share": 0.7766996408543885
+        },
+        {
+          "n": 86745,
+          "attack_share": 0.8447518588967664
+        },
+        {
+          "n": 7844,
+          "attack_share": 1.0
+        }
+      ],
+      "dirichlet_a0.1_K3": [
+        {
+          "n": 42442,
+          "attack_share": 1.0
+        },
+        {
+          "n": 28084,
+          "attack_share": 0.9481199259364763
+        },
+        {
+          "n": 39934,
+          "attack_share": 0.6105073371062253
+        }
+      ],
+      "dirichlet_a0.1_K5": [
+        {
+          "n": 14323,
+          "attack_share": 0.9547580814075264
+        },
+        {
+          "n": 25556,
+          "attack_share": 0.4862654562529347
+        },
+        {
+          "n": 29431,
+          "attack_share": 1.0
+        },
+        {
+          "n": 30359,
+          "attack_share": 0.8935076912941796
+        },
+        {
+          "n": 10791,
+          "attack_share": 0.9999073301825595
+        }
+      ],
+      "dirichlet_a0.1_K10": [
+        {
+          "n": 5760,
+          "attack_share": 1.0
+        },
+        {
+          "n": 900,
+          "attack_share": 0.9444444444444444
+        },
+        {
+          "n": 6661,
+          "attack_share": 0.8684882149827353
+        },
+        {
+          "n": 5457,
+          "attack_share": 0.5167674546454095
+        },
+        {
+          "n": 7227,
+          "attack_share": 0.9976477099764771
+        },
+        {
+          "n": 28949,
+          "attack_share": 0.8945386714566997
+        },
+        {
+          "n": 6252,
+          "attack_share": 1.0
+        },
+        {
+          "n": 7089,
+          "attack_share": 0.9753138665538158
+        },
+        {
+          "n": 35116,
+          "attack_share": 0.7095625925504043
+        },
+        {
+          "n": 7049,
+          "attack_share": 0.999432543623209
+        }
+      ],
+      "dirichlet_a0.5_K3": [
+        {
+          "n": 26255,
+          "attack_share": 1.0
+        },
+        {
+          "n": 33612,
+          "attack_share": 0.8665952635963347
+        },
+        {
+          "n": 50593,
+          "attack_share": 0.7523965766015062
+        }
+      ],
+      "dirichlet_a0.5_K5": [
+        {
+          "n": 21597,
+          "attack_share": 0.9465203500486179
+        },
+        {
+          "n": 21795,
+          "attack_share": 0.9096122963982565
+        },
+        {
+          "n": 21306,
+          "attack_share": 0.8005256735191965
+        },
+        {
+          "n": 21707,
+          "attack_share": 0.9526880729718524
+        },
+        {
+          "n": 24055,
+          "attack_share": 0.6421118270629806
+        }
+      ],
+      "dirichlet_a0.5_K10": [
+        {
+          "n": 3785,
+          "attack_share": 0.9854689564068693
+        },
+        {
+          "n": 8301,
+          "attack_share": 0.9080833634501867
+        },
+        {
+          "n": 5402,
+          "attack_share": 0.9946316179192891
+        },
+        {
+          "n": 12124,
+          "attack_share": 0.6863246453315738
+        },
+        {
+          "n": 14216,
+          "attack_share": 0.9943021947101857
+        },
+        {
+          "n": 19258,
+          "attack_share": 0.7899054938207498
+        },
+        {
+          "n": 9291,
+          "attack_share": 0.9848240232483048
+        },
+        {
+          "n": 18362,
+          "attack_share": 0.9083977780198236
+        },
+        {
+          "n": 14701,
+          "attack_share": 0.6422012108019862
+        },
+        {
+          "n": 5020,
+          "attack_share": 0.7707171314741036
+        }
+      ]
+    },
+    "centralised_f1_this_run": 0.9499593359804813,
+    "note": "layer_aware partition (Section 14) is layer-stratified, i.e. IID"
+  },
+  "fusion_robustness": {
+    "unconstrained_best": {
+      "alpha": 0.0,
+      "beta": 0.0,
+      "gamma": 1.0,
+      "val_f1": 0.9834696534276521,
+      "tau": 0.03668709666214175
+    },
+    "constrained_best": {
+      "alpha": 0.15,
+      "beta": 0.15,
+      "gamma": 0.7,
+      "val_f1": 0.9833714047110259,
+      "tau": 0.05207562313157501
+    },
+    "test_f1_unconstrained": 0.983470465430431,
+    "test_f1_constrained": 0.983155723616363,
+    "test_auc_unconstrained": 0.9919379239599335,
+    "test_auc_constrained": 0.990686004634125,
+    "n_constrained_ties_1e-4": 31,
+    "n_constrained_ties_1e-3": 63
+  }
+}

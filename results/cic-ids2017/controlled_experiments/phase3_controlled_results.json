@@ -1,0 +1,135 @@
+{
+  "reproducibility_check": {
+    "paper": {
+      "best_model": "random_forest",
+      "test_macro_f1": 0.8906,
+      "cv_macro_f1": 0.84
+    },
+    "this_run": {
+      "best_model": "random_forest",
+      "test_macro_f1": 0.8906374915176092,
+      "cv_macro_f1": 0.8399832217110651
+    }
+  },
+  "destination_port_ablation": {
+    "model": "random_forest",
+    "test_macro_f1_without": 0.8906374915176092,
+    "test_macro_f1_with": 0.9006168749258202,
+    "test_acc_without": 0.9985728147108419,
+    "test_acc_with": 0.9987965483782841,
+    "test_binary_auc_with": 0.9999079209290308,
+    "port_importance_rank": 1,
+    "port_importance": 0.09641635731276064,
+    "cv_macro_f1_without": [
+      0.8399832217110651,
+      0.0069064777717435825
+    ],
+    "cv_macro_f1_with": [
+      0.8452998030494683,
+      0.006820162704941664
+    ],
+    "cv_folds_with": [
+      0.8349075387938669,
+      0.841810057275859,
+      0.8466171288505558,
+      0.8475993934424029,
+      0.8555648968846568
+    ]
+  },
+  "lightgbm_final_pipeline": {
+    "balanced": {
+      "val_macro_f1": 0.18087325238663784,
+      "test_macro_f1": 0.18145050734597634,
+      "test_acc": 0.5259507503320678,
+      "test_binary_f1": 0.49193026615497787,
+      "train_time_sec": 544.9,
+      "per_class_test_f1": {
+        "BENIGN": 0.6633,
+        "Bot": 0.0264,
+        "DDoS": 0.5459,
+        "DoS GoldenEye": 0.1783,
+        "DoS Hulk": 0.623,
+        "DoS Slowhttptest": 0.0954,
+        "DoS slowloris": 0.0738,
+        "FTP-Patator": 0.0614,
+        "Heartbleed": 0.0,
+        "Infiltration": 0.0011,
+        "PortScan": 0.4156,
+        "SSH-Patator": 0.0225,
+        "Web Attack - Brute Force": 0.0149,
+        "Web Attack - SQL Injection": 0.0001,
+        "Web Attack - XSS": 0.0
+      }
+    },
+    "capped_50": {
+      "val_macro_f1": 0.18738632483936257,
+      "test_macro_f1": 0.1858169205401186,
+      "test_acc": 0.4920821832637796,
+      "test_binary_f1": 0.40032473126443696,
+      "train_time_sec": 491.5,
+      "per_class_test_f1": {
+        "BENIGN": 0.5948,
+        "Bot": 0.035,
+        "DDoS": 0.3483,
+        "DoS GoldenEye": 0.2706,
+        "DoS Hulk": 0.7031,
+        "DoS Slowhttptest": 0.4674,
+        "DoS slowloris": 0.0558,
+        "FTP-Patator": 0.0001,
+        "Heartbleed": 0.0,
+        "Infiltration": 0.0,
+        "PortScan": 0.2674,
+        "SSH-Patator": 0.0064,
+        "Web Attack - Brute Force": 0.0384,
+        "Web Attack - SQL Injection": 0.0,
+        "Web Attack - XSS": 0.0
+      }
+    },
+    "uniform": {
+      "val_macro_f1": 0.12955621428634395,
+      "test_macro_f1": 0.12716086059282775,
+      "test_acc": 0.8336528407110492,
+      "test_binary_f1": 0.4289804451683865,
+      "train_time_sec": 462.5,
+      "per_class_test_f1": {
+        "BENIGN": 0.9069,
+        "Bot": 0.0,
+        "DDoS": 0.1605,
+        "DoS GoldenEye": 0.0205,
+        "DoS Hulk": 0.7017,
+        "DoS Slowhttptest": 0.0388,
+        "DoS slowloris": 0.0791,
+        "FTP-Patator": 0.0,
+        "Heartbleed": 0.0,
+        "Infiltration": 0.0,
+        "PortScan": 0.0,
+        "SSH-Patator": 0.0,
+        "Web Attack - Brute Force": 0.0,
+        "Web Attack - SQL Injection": 0.0,
+        "Web Attack - XSS": 0.0
+      }
+    }
+  },
+  "fusion_robustness": {
+    "unconstrained_best": {
+      "alpha": 0.3,
+      "beta": 0.0,
+      "gamma": 0.7,
+      "val_f1": 0.9933180093013311,
+      "tau": 0.1518364837529042
+    },
+    "constrained_best": {
+      "alpha": 0.15,
+      "beta": 0.15,
+      "gamma": 0.7,
+      "val_f1": 0.992375109032974,
+      "tau": 0.155790903075001
+    },
+    "test_f1_unconstrained": 0.9932244253231908,
+    "test_f1_constrained": 0.9922993865613023,
+    "test_auc_unconstrained": 0.9999025269168405,
+    "test_auc_constrained": 0.999878390955396,
+    "n_constrained_ties_1e-4": 1,
+    "n_constrained_ties_1e-3": 15
+  }
+}

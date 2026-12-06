@@ -1,0 +1,54 @@
+{
+  "reproducibility_check": {
+    "paper": {
+      "best_model": "xgboost",
+      "test_macro_f1": 0.9448,
+      "cv_macro_f1": 0.9527
+    },
+    "this_run": {
+      "best_model": "xgboost",
+      "test_macro_f1": 0.9448048674771009,
+      "cv_macro_f1": 0.9527161482914751
+    }
+  },
+  "syn_ack_ablation_same_model": {
+    "xgboost": {
+      "with_macro_f1": 0.9448048674771009,
+      "without_macro_f1": 0.945474996944896,
+      "with_acc": 0.9952350010829543,
+      "without_acc": 0.9952891487979207,
+      "with_binary_auc": 0.9999646925689776,
+      "without_binary_auc": 0.9999641464121739
+    },
+    "random_forest": {
+      "with_macro_f1": 0.9397988518083654,
+      "without_macro_f1": 0.9419878878903104,
+      "with_acc": 0.995072557938055,
+      "without_acc": 0.9953974442278536,
+      "with_binary_auc": 0.9999704272154176,
+      "without_binary_auc": 0.9999684996031689
+    }
+  },
+  "fusion_robustness": {
+    "unconstrained_best": {
+      "alpha": 0.85,
+      "beta": 0.05,
+      "gamma": 0.1,
+      "val_f1": 0.9980449363852377,
+      "tau": 0.01701264331104497
+    },
+    "constrained_best": {
+      "alpha": 0.25,
+      "beta": 0.3,
+      "gamma": 0.45,
+      "val_f1": 0.9980149181905679,
+      "tau": 0.07916676698641567
+    },
+    "test_f1_unconstrained": 0.9976248459156369,
+    "test_f1_constrained": 0.9975048850142793,
+    "test_auc_unconstrained": 0.9977786999617562,
+    "test_auc_constrained": 0.99852510355133,
+    "n_constrained_ties_1e-4": 14,
+    "n_constrained_ties_1e-3": 78
+  }
+}

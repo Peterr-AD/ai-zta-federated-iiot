@@ -1,0 +1,10 @@
+# Versions used for the published results (checked by cell R0.1 in each notebook)
+scikit-learn==1.6.1
+xgboost==3.2.0
+tensorflow==2.20.0
+lightgbm>=4.6
+imbalanced-learn
+pandas
+numpy
+matplotlib
+seaborn

@@ -1,0 +1,271 @@
+{
+  "class_names": [
+    "BENIGN",
+    "Bot",
+    "DDoS",
+    "DoS GoldenEye",
+    "DoS Hulk",
+    "DoS Slowhttptest",
+    "DoS slowloris",
+    "FTP-Patator",
+    "Heartbleed",
+    "Infiltration",
+    "PortScan",
+    "SSH-Patator",
+    "Web Attack - Brute Force",
+    "Web Attack - SQL Injection",
+    "Web Attack - XSS"
+  ],
+  "normal_idx": [
+    0
+  ],
+  "attack_idx": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "kept_cols_final": [
+    "Flow Duration",
+    "Total Fwd Packets",
+    "Total Length of Fwd Packets",
+    "Fwd Packet Length Max",
+    "Fwd Packet Length Min",
+    "Fwd Packet Length Mean",
+    "Bwd Packet Length Max",
+    "Bwd Packet Length Min",
+    "Bwd Packet Length Mean",
+    "Flow Bytes/s",
+    "Flow Packets/s",
+    "Flow IAT Mean",
+    "Flow IAT Std",
+    "Flow IAT Max",
+    "Flow IAT Min",
+    "Fwd IAT Mean",
+    "Fwd IAT Std",
+    "Fwd IAT Min",
+    "Bwd IAT Total",
+    "Bwd IAT Mean",
+    "Bwd IAT Std",
+    "Bwd IAT Max",
+    "Bwd IAT Min",
+    "Fwd Header Length",
+    "Bwd Header Length",
+    "Bwd Packets/s",
+    "Min Packet Length",
+    "Max Packet Length",
+    "Packet Length Mean",
+    "Packet Length Variance",
+    "PSH Flag Count",
+    "Init_Win_bytes_forward",
+    "Init_Win_bytes_backward",
+    "act_data_pkt_fwd",
+    "Active Mean",
+    "Active Max",
+    "Active Min",
+    "Idle Min",
+    "fe_pkt_ratio_log",
+    "fe_pkt_imbalance",
+    "fe_byte_ratio_log",
+    "fe_byte_imbalance",
+    "fe_header_overhead",
+    "fe_payload_cv",
+    "fe_iat_cv",
+    "fe_active_idle_ratio_log",
+    "fe_rate_x_iat",
+    "fe_flag_total",
+    "fe_log_bps",
+    "fe_log_duration"
+  ],
+  "fusion_weights": {
+    "alpha": 0.15000000000000002,
+    "beta": 0.15000000000000002,
+    "gamma": 0.7,
+    "tau": 0.1558675260935963
+  },
+  "best_risk_model": "random_forest",
+  "cv_summary": {
+    "mean_acc": 0.998546213807068,
+    "std_acc": 2.688994137132774e-05,
+    "mean_macro_f1": 0.8399832217110651,
+    "std_macro_f1": 0.0069064777717435825,
+    "mean_weighted_f1": 0.9985418046972908,
+    "std_weighted_f1": 2.8342399882861352e-05
+  },
+  "overfit_gap": {
+    "accuracy": 0.0007403388278556244,
+    "macro_f1": 0.09869284520750976
+  },
+  "component_metrics": {
+    "behavioral_analytics": {
+      "accuracy": 0.7917392819797839,
+      "precision": 0.47458419682236036,
+      "recall": 0.5338625413941923,
+      "f1": 0.5024811243262707,
+      "roc_auc": 0.7706727675542302
+    },
+    "anomaly_detection": {
+      "accuracy": 0.825888104905184,
+      "precision": 0.5714748069143067,
+      "recall": 0.4644039834064581,
+      "f1": 0.5124058513935973,
+      "roc_auc": 0.7897160015310571
+    },
+    "risk_scoring_models": {
+      "random_forest": {
+        "train_time_sec": 316.11,
+        "val_acc": 0.9986434642531635,
+        "val_macro_f1": 0.8757785109739515,
+        "test_acc": 0.9985728147108419,
+        "test_weighted_f1": 0.9985816863054011,
+        "test_macro_f1": 0.8906374915176092,
+        "test_binary_acc": 0.9988695562066074,
+        "test_binary_f1": 0.9971354228831969,
+        "test_binary_auc": 0.9999142610610783
+      },
+      "xgboost": {
+        "train_time_sec": 332.61,
+        "val_acc": 0.9987871251569084,
+        "val_macro_f1": 0.8714351684472971,
+        "test_acc": 0.9988083238344654,
+        "test_weighted_f1": 0.9987993382323375,
+        "test_macro_f1": 0.9005208199218467,
+        "test_binary_acc": 0.9990909347828135,
+        "test_binary_f1": 0.9976952747160889,
+        "test_binary_auc": 0.9999585641472079
+      },
+      "mlp": {
+        "train_time_sec": 199.67,
+        "val_acc": 0.9895457253815846,
+        "val_macro_f1": 0.672340478936701,
+        "test_acc": 0.9895810763708986,
+        "test_weighted_f1": 0.9890355906567047,
+        "test_macro_f1": 0.6769066587126541,
+        "test_binary_acc": 0.9896847003852929,
+        "test_binary_f1": 0.9739006077940651,
+        "test_binary_auc": 0.9988442787783806
+      }
+    },
+    "gru_continuous_auth": {
+      "multi_acc": 0.9642687494062292,
+      "macro_f1": 0.4872702327348823,
+      "weighted_f1": 0.9633502523359696,
+      "binary_acc": 0.9659938097833424,
+      "binary_f1": 0.9177062788136926,
+      "binary_auc": 0.9942278064614795
+    },
+    "trust_score_fusion": {
+      "accuracy": 0.9969313161191865,
+      "precision": 0.9848556220264733,
+      "recall": 0.999796764976628,
+      "f1": 0.9922699524806748,
+      "roc_auc": 0.9998786962249089
+    }
+  },
+  "multi_class_ci": {
+    "accuracy_mean": 0.9985747105592871,
+    "accuracy_ci": [
+      0.9984621254227388,
+      0.9986835039989449
+    ],
+    "macro_f1_mean": 0.8840081114361277,
+    "macro_f1_ci": [
+      0.8357954855075229,
+      0.9281585934084092
+    ],
+    "weighted_f1_mean": 0.9985832923648789,
+    "weighted_f1_ci": [
+      0.9984733547051207,
+      0.9986911151719541
+    ],
+    "binary_f1_mean": 0.9971379328246971,
+    "binary_f1_ci": [
+      0.9968854163531724,
+      0.9974124631054124
+    ]
+  },
+  "literature_comparison": [
+    {
+      "study": "Abdelaziz et al., 2024",
+      "model": "RF + Permutation FI",
+      "acc": "\u2014",
+      "f1": "0.998",
+      "auc": "\u2014",
+      "ref": "[Abdelaziz et al., 2024]"
+    },
+    {
+      "study": "Alyas et al., 2025",
+      "model": "SVM (multi-class)",
+      "acc": "0.9824",
+      "f1": "0.9827",
+      "auc": "0.9827",
+      "ref": "[Alyas et al., 2025]"
+    },
+    {
+      "study": "Alyas et al., 2025",
+      "model": "CNN-BiLSTM",
+      "acc": "0.9988",
+      "f1": "0.9989",
+      "auc": "0.9989",
+      "ref": "[Alyas et al., 2025]"
+    },
+    {
+      "study": "Alyas et al., 2025",
+      "model": "Random Forest",
+      "acc": "0.9467",
+      "f1": "0.9481",
+      "auc": "0.9481",
+      "ref": "[Alyas et al., 2025]"
+    },
+    {
+      "study": "Alabdullah et al., 2025",
+      "model": "Optimized Stack (XGB+)",
+      "acc": "1.0000",
+      "f1": "\u2014",
+      "auc": "\u2014",
+      "ref": "[Alabdullah et al., 2025]"
+    },
+    {
+      "study": "This Work",
+      "model": "Risk Scoring (multi-class, weighted-F1)",
+      "acc": "0.9986",
+      "f1": "0.9986",
+      "auc": "0.9999",
+      "ref": "\u2014"
+    },
+    {
+      "study": "This Work",
+      "model": "Risk Scoring (multi-class, MACRO-F1)",
+      "acc": "0.9986",
+      "f1": "0.8906",
+      "auc": "0.9999",
+      "ref": "\u2014"
+    },
+    {
+      "study": "This Work",
+      "model": "Risk Scoring (binary view)",
+      "acc": "0.9989",
+      "f1": "0.9971",
+      "auc": "0.9999",
+      "ref": "\u2014"
+    },
+    {
+      "study": "This Work",
+      "model": "Trust-Score Fusion (binary, constrained)",
+      "acc": "0.9969",
+      "f1": "0.9923",
+      "auc": "0.9999",
+      "ref": "\u2014"
+    }
+  ]
+}

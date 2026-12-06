@@ -1,0 +1,312 @@
+{
+  "class_names": [
+    "Backdoor",
+    "DDoS_HTTP",
+    "DDoS_ICMP",
+    "DDoS_TCP",
+    "DDoS_UDP",
+    "Fingerprinting",
+    "MITM",
+    "Normal",
+    "Password",
+    "Port_Scanning",
+    "Ransomware",
+    "SQL_injection",
+    "Uploading",
+    "Vulnerability_scanner",
+    "XSS"
+  ],
+  "normal_idx": [
+    7
+  ],
+  "attack_idx": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "kept_cols_final": [
+    "arp.opcode",
+    "arp.hw.size",
+    "icmp.checksum",
+    "icmp.seq_le",
+    "icmp.transmit_timestamp",
+    "http.content_length",
+    "http.response",
+    "tcp.ack",
+    "tcp.ack_raw",
+    "tcp.checksum",
+    "tcp.connection.fin",
+    "tcp.connection.rst",
+    "tcp.connection.syn",
+    "tcp.connection.synack",
+    "tcp.flags",
+    "tcp.flags.ack",
+    "tcp.len",
+    "tcp.seq",
+    "udp.port",
+    "udp.time_delta",
+    "dns.qry.name.len",
+    "dns.qry.qu",
+    "dns.retransmission",
+    "dns.retransmit_request",
+    "mqtt.conflag.cleansess",
+    "mqtt.hdrflags",
+    "mqtt.len",
+    "mqtt.topic_len",
+    "fe_log_tcp_len",
+    "fe_log_udp_td",
+    "fe_tcp_flag_entropy",
+    "fe_tcp_flag_total",
+    "fe_log_http_clen",
+    "fe_http_response_x_clen_log",
+    "fe_log_mqtt_len",
+    "fe_log_icmp_seq"
+  ],
+  "leakage_cols_dropped": [
+    "Attack_label",
+    "frame.time",
+    "ip.src_host",
+    "ip.dst_host",
+    "arp.src.proto_ipv4",
+    "arp.dst.proto_ipv4",
+    "http.file_data",
+    "http.request.uri.query",
+    "http.request.full_uri",
+    "http.referer",
+    "http.request.method",
+    "http.request.version",
+    "tcp.options",
+    "tcp.payload",
+    "tcp.srcport",
+    "dns.qry.name",
+    "mqtt.msg",
+    "mqtt.topic",
+    "mqtt.protoname",
+    "mqtt.conack.flags",
+    "udp.stream",
+    "tcp.dstport"
+  ],
+  "fusion_weights": {
+    "alpha": 0.15000000000000002,
+    "beta": 0.15000000000000002,
+    "gamma": 0.7,
+    "tau": 0.06507509270952479
+  },
+  "best_risk_model": "xgboost",
+  "cv_summary": {
+    "mean_acc": 0.8649220905092075,
+    "std_acc": 0.0017211605493784275,
+    "mean_macro_f1": 0.8249098118061784,
+    "std_macro_f1": 0.004093399503902917,
+    "mean_weighted_f1": 0.8647113193002797,
+    "std_weighted_f1": 0.0016472130660140365
+  },
+  "overfit_gap": {
+    "accuracy": 0.03684289939042795,
+    "macro_f1": 0.03615589872583591
+  },
+  "component_metrics": {
+    "behavioral_analytics": {
+      "accuracy": 0.7938741022391212,
+      "precision": 0.8515458174728437,
+      "recall": 0.9160549313358302,
+      "f1": 0.882623234777588,
+      "roc_auc": 0.6614161242205816
+    },
+    "anomaly_detection": {
+      "accuracy": 0.8425433037600338,
+      "precision": 0.8471796182685754,
+      "recall": 0.9930087390761548,
+      "f1": 0.9143159298342415,
+      "roc_auc": 0.6691363230803745
+    },
+    "risk_scoring_models": {
+      "random_forest": {
+        "train_time_sec": 6.04,
+        "val_acc": 0.8565272496831432,
+        "val_macro_f1": 0.8103219592890982,
+        "test_acc": 0.8544993662864385,
+        "test_weighted_f1": 0.8548442722570202,
+        "test_macro_f1": 0.80273706189131,
+        "test_binary_acc": 0.9671736375158428,
+        "test_binary_f1": 0.9807334672320167,
+        "test_binary_auc": 0.9875287166761713
+      },
+      "xgboost": {
+        "train_time_sec": 18.39,
+        "val_acc": 0.8645542881284326,
+        "val_macro_f1": 0.8304268023273375,
+        "test_acc": 0.8630756231516687,
+        "test_weighted_f1": 0.8630088074273217,
+        "test_macro_f1": 0.8237889306597473,
+        "test_binary_acc": 0.9599915504858471,
+        "test_binary_f1": 0.976274583489916,
+        "test_binary_auc": 0.9919380472625954
+      },
+      "lightgbm": {
+        "train_time_sec": 24.69,
+        "val_acc": 0.8575834389522602,
+        "val_macro_f1": 0.8036680442266467,
+        "test_acc": 0.8545416138572032,
+        "test_weighted_f1": 0.8595336279760064,
+        "test_macro_f1": 0.7941036694279263,
+        "test_binary_acc": 0.9691592733417829,
+        "test_binary_f1": 0.981948565776459,
+        "test_binary_auc": 0.9917810144726499
+      },
+      "mlp": {
+        "train_time_sec": 42.35,
+        "val_acc": 0.6708069286016054,
+        "val_macro_f1": 0.6208172122743147,
+        "test_acc": 0.6738065061258978,
+        "test_weighted_f1": 0.6455329848185413,
+        "test_macro_f1": 0.6160255135043923,
+        "test_binary_acc": 0.828601605407689,
+        "test_binary_f1": 0.8904253882511817,
+        "test_binary_auc": 0.9277309672922563
+      }
+    },
+    "gru_continuous_auth": {
+      "multi_acc": 0.607868824747496,
+      "macro_f1": 0.5334901305942392,
+      "weighted_f1": 0.5607992385875223,
+      "binary_acc": 0.822338672188649,
+      "binary_f1": 0.8873646983174365,
+      "binary_auc": 0.9172523684826528
+    },
+    "trust_score_fusion": {
+      "accuracy": 0.9714828897338403,
+      "precision": 0.9676172063798937,
+      "recall": 0.9997503121098626,
+      "f1": 0.983421343485202,
+      "roc_auc": 0.990566949064013
+    }
+  },
+  "multi_class_ci": {
+    "accuracy_mean": 0.8630631601182932,
+    "accuracy_ci": [
+      0.8589269117025772,
+      0.8671789184621884
+    ],
+    "macro_f1_mean": 0.8235255466005217,
+    "macro_f1_ci": [
+      0.8164570108755907,
+      0.8308747901145118
+    ],
+    "weighted_f1_mean": 0.8629858019406028,
+    "weighted_f1_ci": [
+      0.8586157083423424,
+      0.8672295809567652
+    ],
+    "binary_f1_mean": 0.9762301992091335,
+    "binary_f1_ci": [
+      0.974486327377346,
+      0.9778498853637235
+    ]
+  },
+  "federated_results": [
+    {
+      "setting": "Centralized",
+      "partition": "-",
+      "clients": 1,
+      "rounds": "-",
+      "comm_MB": 0.0,
+      "accuracy": 0.911533586818758,
+      "precision": 0.9116580191928004,
+      "recall": 0.9915106117353308,
+      "f1": 0.9499090996076931,
+      "roc_auc": 0.9243040780642853
+    },
+    {
+      "setting": "Federated",
+      "partition": "iid",
+      "clients": 3,
+      "rounds": 12,
+      "comm_MB": 3.586,
+      "accuracy": 0.9109421208280524,
+      "precision": 0.9109969261825022,
+      "recall": 0.9916104868913858,
+      "f1": 0.9495959064607145,
+      "roc_auc": 0.9233545722168277
+    },
+    {
+      "setting": "Federated",
+      "partition": "iid",
+      "clients": 5,
+      "rounds": 12,
+      "comm_MB": 5.977,
+      "accuracy": 0.9106463878326996,
+      "precision": 0.9107044578976334,
+      "recall": 0.9916104868913858,
+      "f1": 0.9494369934734276,
+      "roc_auc": 0.9221412877250487
+    },
+    {
+      "setting": "Federated",
+      "partition": "iid",
+      "clients": 10,
+      "rounds": 12,
+      "comm_MB": 11.954,
+      "accuracy": 0.9096324461343472,
+      "precision": 0.9097031335898845,
+      "recall": 0.9916104868913858,
+      "f1": 0.9488925525051968,
+      "roc_auc": 0.9204556855371115
+    },
+    {
+      "setting": "Federated",
+      "partition": "layer_aware",
+      "clients": 3,
+      "rounds": 12,
+      "comm_MB": 3.586,
+      "accuracy": 0.9110266159695818,
+      "precision": 0.9110805230557467,
+      "recall": 0.9916104868913858,
+      "f1": 0.9496413199426111,
+      "roc_auc": 0.9225844237912485
+    },
+    {
+      "setting": "Federated",
+      "partition": "layer_aware",
+      "clients": 5,
+      "rounds": 12,
+      "comm_MB": 5.977,
+      "accuracy": 0.9108153781157583,
+      "precision": 0.9108715596330276,
+      "recall": 0.9916104868913858,
+      "f1": 0.9495277943813508,
+      "roc_auc": 0.9220928982804417
+    },
+    {
+      "setting": "Federated",
+      "partition": "layer_aware",
+      "clients": 10,
+      "rounds": 12,
+      "comm_MB": 11.954,
+      "accuracy": 0.9093789607097592,
+      "precision": 0.9094531464688101,
+      "recall": 0.9916104868913858,
+      "f1": 0.9487565398122267,
+      "roc_auc": 0.9201203228474696
+    }
+  ],
+  "centralized_metrics": {
+    "accuracy": 0.911533586818758,
+    "precision": 0.9116580191928004,
+    "recall": 0.9915106117353308,
+    "f1": 0.9499090996076931,
+    "roc_auc": 0.9243040780642853
+  },
+  "model_param_count": 13057
+}

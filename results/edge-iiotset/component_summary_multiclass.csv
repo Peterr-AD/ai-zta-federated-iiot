@@ -1,0 +1,3 @@
+,multi_accuracy,weighted_f1,macro_f1
+Risk Scoring (best model),0.8631,0.863,0.8238
+GRU Cont. Authentication,0.6079,0.5608,0.5335

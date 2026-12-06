@@ -1,0 +1,5 @@
+,accuracy,precision,recall,f1,roc_auc
+Behavioral Analytics,0.9575,0.9659,0.9876,0.9766,0.9514
+Anomaly Detection,0.9731,0.9776,0.9928,0.9852,0.9636
+Risk Scoring (best model),0.9986,0.999,0.9995,0.9992,1.0
+Trust-Score Fusion,0.9955,0.9951,0.9999,0.9975,0.9988
