@@ -1,0 +1,33 @@
+% Figure 1 of the paper: the proposed architecture, drawn at its final width
+% (under 119 mm) with 8 pt Helvetica lettering, compiled to Figure_1.pdf with pdflatex.
+\documentclass[border=1pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=0.92]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[
+  font=\fontsize{8}{9.5}\selectfont,
+  box/.style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000\thickmuskip=5mu\medmuskip=4mu}, draw, rounded corners=1.5pt, align=center, minimum height=8.5mm, inner sep=2.5pt, fill=white, line width=0.5pt},
+  mod/.style={box, minimum width=33mm, text width=31mm},
+  rcol/.style={box, minimum width=36mm, text width=34mm},
+  arr/.style={-{Stealth[length=1.8mm]}, line width=0.6pt}]
+  \node[box, minimum width=21mm, text width=19mm] (flow) at (-34mm,-16.5mm) {Network flow $\mathbf{x}$\\(after leakage\\audit)};
+  \node[mod] (ba) at (0,0)      {Behavioural analytics\\$\mathsf{BA}(\mathbf{x})$};
+  \node[mod] (ad) at (0,-11mm)  {Anomaly detection\\IF + OC-SVM + AE};
+  \node[mod] (rs) at (0,-22mm)  {Risk scoring\\RF / XGB / LGBM / MLP};
+  \node[mod] (ca) at (0,-33mm)  {Continuous auth.\\GRU on flow windows};
+  \node[rcol] (fus) at (52mm,-7mm) {Trust-score fusion\\$T=\alpha\,\mathsf{BA}+\beta\,\mathsf{AD}+\gamma\,\mathsf{RS}$\\$\alpha,\beta,\gamma\ge 0.15$};
+  \node[rcol] (pdp) at (52mm,-22mm) {Policy decision (PE/PDP)\\$T>\tau$: deny};
+  \node[rcol] (pep) at (52mm,-33mm) {Policy enforcement\\point (PEP)};
+  \foreach \m in {ba,ad,rs,ca} \draw[arr] (flow.east) -- ++(3.5mm,0) |- (\m.west);
+  \foreach \m in {ba,ad,rs} \draw[arr] (\m.east) -- (fus.west);
+  \draw[arr] (fus) -- (pdp);
+  \draw[arr] (pdp) -- (pep);
+  \draw[arr, dashed] (ca.east) -- node[above, inner sep=1.5pt]{re-verify} (pep.west);
+  \node[box, dashed, fill=gray!10, minimum width=114.5mm, text width=110mm] (fl) at (12.25mm,-46mm)
+     {FedAvg layer: Edge, Fog and Cloud clients train the detector locally\\and share only model weights, never raw traffic};
+\end{tikzpicture}
+\end{document}

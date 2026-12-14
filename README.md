@@ -2,7 +2,7 @@
 
 Code, notebooks and result files for the paper:
 
-> P. Adepoju and M. Al-Hubaishi, "An AI-Driven Zero Trust Architecture with Federated Learning for Mobile Industrial Wireless Networks: A Leakage-Controlled Multi-Dataset Evaluation." Submitted to the *Journal of Information Security and Applications*.
+> P. Adepoju and M. Al-Hubaishi, "An AI-Driven Zero Trust Architecture with Federated Learning for Mobile Industrial Wireless Networks: A Leakage-Controlled Multi-Dataset Evaluation." Manuscript submitted for publication.
 
 The paper designs a Zero Trust Architecture (ZTA) that scores every network flow with four learning modules (behavioural analytics, an anomaly-detection ensemble, supervised risk scoring and a GRU continuous-authentication channel), fuses three of them into one trust score, and adds a Federated Averaging (FedAvg) layer. It evaluates the design on three public datasets under one leakage-controlled protocol and measures how much single shortcut columns inflate the results.
 
@@ -19,7 +19,8 @@ results/
   edge-iiotset/
   cic-ids2017/
   */controlled_experiments/   shortcut ablations, non-IID FedAvg, fusion-weight sensitivity
-figures/           the paper's data figures as vector PDFs (made by notebook 04)
+figures/           the paper's figures as vector PDFs: Figures 2 to 15 made by notebook 04,
+                   Figure 1 compiled with pdflatex from Figure_1.tex
 requirements.txt   library versions used for the published numbers
 ```
 
@@ -46,7 +47,7 @@ Each notebook runs the full pipeline for one dataset: leakage audit, split, feat
 
 ### Paper figures
 
-`04_paper_figures.ipynb` draws every data figure in the paper as a PDF in `figures/`. Figures 3, 8, 10, 12 and 13 need only the files in `results/`. For the others it rebuilds each test set with the dataset notebook's own preparation cells and checks that the model reproduces the paper's test macro-F1 before drawing. Set the dataset paths in its first cell, and optionally the paths of the models saved by notebooks 01 to 03 (`phaseN_best_risk_model.pkl`); without them the best model is retrained with the same settings and seed.
+`04_paper_figures.ipynb` draws every data figure in the paper as a PDF in `figures/`, sized for the journal (119 mm wide, 8 to 9 pt lettering, hatch patterns as well as colour). Figures 3, 8, 10, 12 and 13 need only the files in `results/`. For the others it rebuilds each test set with the dataset notebook's own preparation cells and checks that the model reproduces the paper's test macro-F1 before drawing. Set the dataset paths in its first cell, and optionally the paths of the models saved by notebooks 01 to 03 (`phaseN_best_risk_model.pkl`); without them the best model is retrained with the same settings and seed.
 
 ### Reproducibility notes
 
